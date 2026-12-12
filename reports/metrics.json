@@ -1,0 +1,174 @@
+{
+  "audit": {
+    "train": {
+      "rows": 48000,
+      "weight_missing": 300,
+      "weight_negative": 292,
+      "market_index_missing": 374
+    },
+    "validation": {
+      "rows": 12000,
+      "weight_missing": 165,
+      "weight_negative": 145,
+      "market_index_missing": 249
+    },
+    "label_outliers": 677,
+    "new_cities": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "rows_with_new_city": 1447
+  },
+  "selection": {
+    "Median rate per mile (baseline)": {
+      "mae_clean": 117.05035081099103,
+      "mape_clean": 5.057072875682688,
+      "mae_all": 169.11754436600245,
+      "rmse_all": 647.6663776940254,
+      "median_ape_all": 4.643086309066332
+    },
+    "LightGBM": {
+      "mae_clean": 55.11365000437836,
+      "mape_clean": 2.296933550626372,
+      "mae_all": 107.91565213882339,
+      "rmse_all": 629.4726388928993,
+      "median_ape_all": 2.1205775642308584
+    },
+    "Ridge, linear trend": {
+      "mae_clean": 39.3760954232381,
+      "mape_clean": 1.6172252654628287,
+      "mae_all": 92.35986900707718,
+      "rmse_all": 624.5797581813911,
+      "median_ape_all": 1.3887437654086532
+    },
+    "Ridge, trend held flat": {
+      "mae_clean": 37.3707786089508,
+      "mape_clean": 1.5359940627441877,
+      "mae_all": 90.38570264447449,
+      "rmse_all": 624.8005889711714,
+      "median_ape_all": 1.3197983522781054
+    },
+    "Ridge + LightGBM, linear trend": {
+      "mae_clean": 37.50227606948513,
+      "mape_clean": 1.568794636986158,
+      "mae_all": 90.5051987522854,
+      "rmse_all": 624.0799988525569,
+      "median_ape_all": 1.3254514113374942
+    },
+    "Ridge + LightGBM, trend held flat": {
+      "mae_clean": 35.79793639434327,
+      "mape_clean": 1.4920830108322245,
+      "mae_all": 88.8279481944866,
+      "rmse_all": 624.3630859153518,
+      "median_ape_all": 1.2677307630079482
+    }
+  },
+  "holdout": {
+    "Median rate per mile (baseline)": {
+      "mae_clean": 82.77791507466316,
+      "mape_clean": 3.816588979162792,
+      "mae_all": 138.3586227641025,
+      "rmse_all": 638.8433105063594,
+      "median_ape_all": 3.3015279542810148
+    },
+    "LightGBM": {
+      "mae_clean": 107.51018761762491,
+      "mape_clean": 4.476850366836997,
+      "mae_all": 162.66417399113507,
+      "rmse_all": 649.4167732098125,
+      "median_ape_all": 4.559936958229568
+    },
+    "Ridge, trend held flat": {
+      "mae_clean": 45.62829785759227,
+      "mape_clean": 1.9643749963259491,
+      "mae_all": 101.61586029610127,
+      "rmse_all": 632.2566051191458,
+      "median_ape_all": 1.736790242277538
+    },
+    "Ridge + LightGBM, trend held flat": {
+      "mae_clean": 46.46773060070635,
+      "mape_clean": 1.9493350898585025,
+      "mae_all": 102.43221220269682,
+      "rmse_all": 632.5611200734013,
+      "median_ape_all": 1.7242778512113297
+    }
+  },
+  "ablation": {
+    "Full ridge model": {
+      "mae_clean": 37.3707786089508,
+      "mape_clean": 1.5359940627441877,
+      "mae_all": 90.38570264447449,
+      "rmse_all": 624.8005889711714,
+      "median_ape_all": 1.3197983522781054
+    },
+    "without quarter-end terms": {
+      "mae_clean": 96.63962419819106,
+      "mape_clean": 4.067366309926194,
+      "mae_all": 148.852231314598,
+      "rmse_all": 633.944965020944,
+      "median_ape_all": 3.9881445081445057
+    },
+    "row-level instead of daily market index": {
+      "mae_clean": 38.08208037060214,
+      "mape_clean": 1.560650910396431,
+      "mae_all": 91.08597359040022,
+      "rmse_all": 624.7570772466023,
+      "median_ape_all": 1.34277760426408
+    },
+    "without city effects": {
+      "mae_clean": 41.41753840893615,
+      "mape_clean": 1.7180778183771976,
+      "mae_all": 94.37322853996412,
+      "rmse_all": 625.1353425165725,
+      "median_ape_all": 1.4724513638446726
+    },
+    "labels not cleaned (ridge + LightGBM)": {
+      "mae_clean": 41.41689317218878,
+      "mape_clean": 1.742818847693345,
+      "mae_all": 94.35177759711092,
+      "rmse_all": 623.860104657588,
+      "median_ape_all": 1.5007009507102693
+    },
+    "labels cleaned (ridge + LightGBM)": {
+      "mae_clean": 35.79793639434327,
+      "mape_clean": 1.4920830108322245,
+      "mae_all": 88.8279481944866,
+      "rmse_all": 624.3630859153518,
+      "median_ape_all": 1.2677307630079482
+    }
+  },
+  "leakage": {
+    "monthly_corr": {
+      "1": 0.9962191714700377,
+      "2": 0.9961406925038976,
+      "3": 0.9967119738319601,
+      "4": -0.9931901724456995,
+      "5": -0.9938143756824384,
+      "6": 0.9970366767920791,
+      "7": -0.993676239434165,
+      "8": -0.020411178056774393,
+      "9": 0.9969095694445345,
+      "10": -0.9937614018986909,
+      "11": 0.0003094988812082093,
+      "12": -0.014275311990568798
+    },
+    "with quote_signal | random split": 23.427124419509898,
+    "with quote_signal | time split": 47.84372937361181,
+    "without | random split": 34.135713266574214,
+    "without | time split": 107.71907929026374
+  },
+  "cities": {
+    "hidden cities": 38.04283705719212,
+    "same loads, cities seen": 32.89095197036274
+  },
+  "holdout_bias_pct": {
+    "9": -0.591040137360688,
+    "10": -2.015255732865571
+  }
+}
