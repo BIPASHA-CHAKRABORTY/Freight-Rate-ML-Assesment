@@ -1,0 +1,10 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+data/*.csv
+!data/december_chart_inputs.csv
+docs
+tests
+reports/figures

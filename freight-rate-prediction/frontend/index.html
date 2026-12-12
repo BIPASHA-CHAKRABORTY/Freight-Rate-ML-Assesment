@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Rate Prediction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Freight Rate Prediction</h1>
+  <p>What happens to the data, how the model was checked, and what it predicts.</p>
+  <nav id="nav">
+    <a href="#pipeline">Pipeline</a><a href="#data">Data checks</a><a href="#validation">Validation</a>
+    <a href="#december">December</a><a href="#try">Try a prediction</a>
+  </nav>
+</header>
+<main>
+
+<section id="pipeline">
+  <h2>From raw files to predictions</h2>
+  <p class="hint">Select a step to see what it does.</p>
+  <ol id="steps"></ol>
+  <div class="card" id="step-detail" aria-live="polite"></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="hint" id="trained" hidden></p>
+</section>
+
+<section id="data">
+  <h2>Data checks</h2>
+  <div class="card"><h3>Problems found and how they are handled</h3><div id="issues"></div></div>
+  <div class="card"><h3>Some target rates are corrupted</h3>
+    <p class="hint">Actual rate compared with expected rate. Bar heights use a log scale. Loads beyond ±0.2 are left out of training.</p>
+    <div id="histogram"></div></div>
+  <div class="card"><h3><code>quote_signal</code> cannot be trusted</h3>
+    <p class="hint">Its link with price flips between months and vanishes in November and December, so the model ignores it. Nov and Dec are compared with model-expected rates.</p>
+    <div id="quote"></div></div>
+  <div class="card"><h3>Prices climb at the end of each quarter</h3>
+    <p class="hint">Price level that load and market features do not explain.</p>
+    <div id="drift"></div></div>
+  <div class="card"><h3>Daily market index, 2025</h3><div id="market"></div></div>
+</section>
+
+<section id="validation">
+  <h2>Validation</h2>
+  <div class="card"><h3>Splits follow the calendar</h3>
+    <p class="hint">The model is always tested on months that come after the ones it learned from.</p>
+    <div id="timeline"></div></div>
+  <div class="card"><h3>Model comparison</h3>
+    <div class="toggle" role="group" aria-label="Evaluation period">
+      <button data-set="selection" aria-pressed="true">Selection folds (May–Aug)</button>
+      <button data-set="holdout" aria-pressed="false">Holdout (Sep–Oct)</button>
+    </div>
+    <p class="hint">Mean absolute error on loads with sound prices. Lower is better.</p>
+    <div id="models"></div></div>
+  <div class="card"><h3>Holdout: actual and predicted rate per mile</h3><div id="holdout"></div></div>
+</section>
+
+<section id="december">
+  <h2>December forecast</h2>
+  <div class="card"><h3>Lexington to Fort Wayne</h3>
+    <p class="hint">360 miles, Dry Van, 32,000 lb. Only the date changes. The rise assumes December behaves like other quarter-end months.</p>
+    <div id="dec"></div></div>
+  <div class="card" id="downloads" hidden>
+    <h3>Files</h3>
+    <p class="hint">The submitted outputs, served straight from this app.</p>
+    <p id="file-links"></p>
+  </div>
+</section>
+
+<section id="try">
+  <h2>Try a prediction</h2>
+  <p class="notice" id="offline" hidden>The live predictor needs the server. In the project folder run <code>python src/serve.py</code> and open the address it prints.</p>
+  <div class="split">
+    <form class="card" id="form">
+      <label>Pickup city<select name="pickup" required></select></label>
+      <label>Delivery city<select name="delivery" required></select></label>
+      <label>Equipment<select name="equipment"></select></label>
+      <label>Date<input type="date" name="date" value="2025-12-15" min="2025-01-01" max="2025-12-31" required></label>
+      <label>Weight (lb)<input type="number" name="weight" value="32000" step="any" placeholder="blank = typical"></label>
+      <label>Distance (miles)<input type="number" name="distance" step="any" placeholder="blank = typical for lane"></label>
+      <label>Market index<input type="number" name="market_index" step="any" placeholder="blank = that day's value"></label>
+      <button type="submit">Predict rate</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+    <div class="card" id="result" aria-live="polite"><p class="hint">Fill in a load and select Predict rate to see each step.</p></div>
+  </div>
+</section>
+</main>
+<div id="tip" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

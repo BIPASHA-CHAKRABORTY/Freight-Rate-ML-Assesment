@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Input data belongs to the assessment and is not redistributed here.
+data/*.csv
+!data/december_chart_inputs.csv
+
+# The exported model IS committed: the deployed app loads it instead of retraining.
+models/*
+!models/model.json.gz

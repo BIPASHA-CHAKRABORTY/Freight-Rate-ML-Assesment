@@ -1,0 +1,15 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# In Render, choose New > Blueprint and point it at this repository.
+services:
+  - type: web
+    name: freight-rate-prediction
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
